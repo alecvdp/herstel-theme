@@ -1,0 +1,1785 @@
+/* @settings
+name: Herstel
+id: herstel-theme
+settings:
+  -
+    id: herstel-palette
+    title: Color Palette
+    type: heading
+    level: 1
+  -
+    id: herstel-palette-preset
+    title: Palette Preset
+    description: Choose your color palette. Each preset has unique light and dark mode colors.
+    type: class-select
+    allowEmpty: false
+    default: herstel-warm
+    options:
+      -
+        label: "Warm (Default)"
+        value: herstel-warm
+      -
+        label: "Nord"
+        value: herstel-nord
+      -
+        label: "Gruvbox"
+        value: herstel-gruvbox
+      -
+        label: "Catppuccin"
+        value: herstel-catppuccin
+      -
+        label: "Rosé Pine"
+        value: herstel-rosepine
+      -
+        label: "Tokyo Night"
+        value: herstel-tokyonight
+  -
+    id: herstel-typography
+    title: Typography
+    type: heading
+    level: 1
+  -
+    id: herstel-heading-font
+    title: Heading Font
+    type: class-select
+    allowEmpty: false
+    default: herstel-heading-geist
+    options:
+      -
+        label: "Geist (Default)"
+        value: herstel-heading-geist
+      -
+        label: "Fira Sans"
+        value: herstel-heading-fira
+  -
+    id: herstel-body-font
+    title: Body Font
+    type: class-select
+    allowEmpty: false
+    default: herstel-body-atkinson
+    options:
+      -
+        label: "Atkinson Hyperlegible (Default)"
+        value: herstel-body-atkinson
+      -
+        label: "Fira Sans"
+        value: herstel-body-fira
+  -
+    id: herstel-mono-font
+    title: Monospace Font
+    type: class-select
+    allowEmpty: false
+    default: herstel-mono-jetbrains
+    options:
+      -
+        label: "JetBrains Mono (Default)"
+        value: herstel-mono-jetbrains
+      -
+        label: "Geist Mono"
+        value: herstel-mono-geist
+      -
+        label: "CodeNewRoman"
+        value: herstel-mono-codenewroman
+  -
+    id: herstel-features
+    title: Features
+    type: heading
+    level: 1
+  -
+    id: herstel-colored-folders
+    title: Colored Folders
+    description: Color-code folders in the sidebar with a curated 8-color rotation.
+    type: class-toggle
+    default: true
+  -
+    id: herstel-folder-style
+    title: Folder Shape
+    description: Give folders a more defined visual shape in the sidebar.
+    type: class-select
+    allowEmpty: false
+    default: herstel-folders-default
+    options:
+      -
+        label: "Default (arrow + text)"
+        value: herstel-folders-default
+      -
+        label: "Pill (rounded background)"
+        value: herstel-folders-pill
+      -
+        label: "Card (folder-shaped outline)"
+        value: herstel-folders-card
+  -
+    id: herstel-custom-checkboxes
+    title: Custom Checkboxes
+    description: "Styled checkboxes for task states: [x] done, [-] cancelled, [/] in-progress, [!] important."
+    type: class-toggle
+    default: true
+  -
+    id: herstel-active-line
+    title: Active Line Highlight
+    description: Subtle highlight on the line your cursor is on.
+    type: class-toggle
+    default: true
+  -
+    id: herstel-styled-frontmatter
+    title: Styled Frontmatter
+    description: Properties panel with card-style background and monospace font.
+    type: class-toggle
+    default: true
+*/
+
+/* ============================================
+   HERSTEL — Recovery. Restoration.
+   An Obsidian theme by Alec.
+   ============================================ */
+
+
+/* ============================================
+   PALETTE PRESETS
+   Style Settings adds a class to <body> based
+   on the user's selection. Each preset defines
+   all color variables for both light and dark.
+   Warm is also the fallback when no class is set.
+   ============================================ */
+
+/* ---------- Warm (Default) ---------- */
+
+body.theme-light,
+body.theme-light.herstel-warm {
+  --background-primary: #F5F0E8;
+  --background-secondary: #EDE7DB;
+  --background-tertiary: #E4DCCE;
+  --background-modifier-form-field: #F5F0E8;
+  --background-modifier-border: #D6CBBA;
+  --background-modifier-border-hover: #C8BBA6;
+  --background-modifier-border-focus: #B0704F;
+  --background-modifier-hover: rgba(176, 112, 79, 0.08);
+  --background-modifier-active-hover: rgba(176, 112, 79, 0.12);
+  --background-modifier-success: rgba(123, 143, 107, 0.15);
+  --background-modifier-error: rgba(176, 79, 79, 0.15);
+  --text-normal: #3B3228;
+  --text-muted: #7A6E5E;
+  --text-faint: #A89F91;
+  --text-success: #7B8F6B;
+  --text-error: #B04F4F;
+  --text-warning: #B0704F;
+  --text-accent: #B0704F;
+  --text-accent-hover: #9A5F3F;
+  --interactive-accent: #B0704F;
+  --interactive-accent-hover: #9A5F3F;
+  --interactive-normal: #EDE7DB;
+  --interactive-hover: #E4DCCE;
+  --interactive-active: #D6CBBA;
+  --divider-color: #D6CBBA;
+  --border-color: #D6CBBA;
+  --h1-color: #8B3E2F;
+  --h2-color: #7B5A2F;
+  --h3-color: #4B6B3F;
+  --h4-color: #3B5F5F;
+  --h5-color: #3F4F7B;
+  --h6-color: #5F3F6B;
+  --code-background: #E4DCCE;
+  --code-normal: #3B3228;
+  --code-comment: #A89F91;
+  --code-function: #4B6B3F;
+  --code-keyword: #8B3E2F;
+  --code-operator: #7A6E5E;
+  --code-punctuation: #7A6E5E;
+  --code-property: #6B7FA0;
+  --code-string: #7B8F6B;
+  --code-tag: #B0704F;
+  --code-value: #7B5A2F;
+  --link-color: #6B7FA0;
+  --link-color-hover: #5A6E8F;
+  --link-external-color: #6B7FA0;
+  --link-external-color-hover: #5A6E8F;
+  --link-unresolved-color: #A89F91;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #B0704F;
+  --tag-background: rgba(176, 112, 79, 0.1);
+  --tag-border-color: rgba(176, 112, 79, 0.2);
+  --checkbox-color: #7B8F6B;
+  --checkbox-border-color: #D6CBBA;
+  --nav-item-color: #3B3228;
+  --nav-item-background-hover: rgba(176, 112, 79, 0.08);
+  --nav-item-background-active: rgba(176, 112, 79, 0.12);
+  --nav-indentation-guide-color: #D6CBBA;
+  --blockquote-border-color: #D6CBBA;
+  --blockquote-background: rgba(228, 220, 206, 0.5);
+  --blockquote-color: #7A6E5E;
+  --table-border-color: #D6CBBA;
+  --table-header-background: #EDE7DB;
+  --table-row-background-hover: rgba(176, 112, 79, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(168, 159, 145, 0.35);
+  --scrollbar-active-thumb-bg: rgba(168, 159, 145, 0.55);
+  --input-border-color: #D6CBBA;
+  --input-background: #F5F0E8;
+  --button-background: #B0704F;
+  --button-color: #F5F0E8;
+  --highlight-background: rgba(176, 112, 79, 0.2);
+  --text-highlight-bg: rgba(176, 112, 79, 0.2);
+  --text-selection: rgba(176, 112, 79, 0.15);
+  --titlebar-background: #EDE7DB;
+  --titlebar-background-focused: #EDE7DB;
+  --tab-background-active: #F5F0E8;
+  --tab-text-color-active: #B0704F;
+  --tab-text-color: #7A6E5E;
+  --status-bar-background: #EDE7DB;
+  --status-bar-text-color: #7A6E5E;
+  --vault-name-color: #7A6E5E;
+  /* Folder rotation colors (used by Phase 3 CSS) */
+  --herstel-folder-1: #B0704F;
+  --herstel-folder-2: #C4915A;
+  --herstel-folder-3: #8B9F5A;
+  --herstel-folder-4: #6B8F7B;
+  --herstel-folder-5: #5A7F9F;
+  --herstel-folder-6: #7B6B9F;
+  --herstel-folder-7: #9F6B8B;
+  --herstel-folder-8: #8F7B5A;
+}
+
+body.theme-dark,
+body.theme-dark.herstel-warm {
+  --background-primary: #1E2127;
+  --background-secondary: #252830;
+  --background-tertiary: #2C303A;
+  --background-modifier-form-field: #252830;
+  --background-modifier-border: #383C46;
+  --background-modifier-border-hover: #454A56;
+  --background-modifier-border-focus: #D4946B;
+  --background-modifier-hover: rgba(212, 148, 107, 0.08);
+  --background-modifier-active-hover: rgba(212, 148, 107, 0.12);
+  --background-modifier-success: rgba(139, 175, 123, 0.15);
+  --background-modifier-error: rgba(212, 107, 107, 0.15);
+  --text-normal: #C8C4BE;
+  --text-muted: #8B8780;
+  --text-faint: #5E5A54;
+  --text-success: #8BAF7B;
+  --text-error: #D46B6B;
+  --text-warning: #D4946B;
+  --text-accent: #D4946B;
+  --text-accent-hover: #E0A87E;
+  --interactive-accent: #D4946B;
+  --interactive-accent-hover: #E0A87E;
+  --interactive-normal: #252830;
+  --interactive-hover: #2C303A;
+  --interactive-active: #383C46;
+  --divider-color: #383C46;
+  --border-color: #383C46;
+  --h1-color: #D4946B;
+  --h2-color: #CFAD6B;
+  --h3-color: #7BAF6B;
+  --h4-color: #6BAF9F;
+  --h5-color: #6B8FBF;
+  --h6-color: #9F7BBF;
+  --code-background: #2C303A;
+  --code-normal: #C8C4BE;
+  --code-comment: #5E5A54;
+  --code-function: #7BAF6B;
+  --code-keyword: #D4946B;
+  --code-operator: #8B8780;
+  --code-punctuation: #8B8780;
+  --code-property: #7B9FBF;
+  --code-string: #8BAF7B;
+  --code-tag: #D4946B;
+  --code-value: #CFAD6B;
+  --link-color: #7B9FBF;
+  --link-color-hover: #8FB3D3;
+  --link-external-color: #7B9FBF;
+  --link-external-color-hover: #8FB3D3;
+  --link-unresolved-color: #5E5A54;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #D4946B;
+  --tag-background: rgba(212, 148, 107, 0.1);
+  --tag-border-color: rgba(212, 148, 107, 0.2);
+  --checkbox-color: #8BAF7B;
+  --checkbox-border-color: #383C46;
+  --nav-item-color: #C8C4BE;
+  --nav-item-background-hover: rgba(212, 148, 107, 0.08);
+  --nav-item-background-active: rgba(212, 148, 107, 0.12);
+  --nav-indentation-guide-color: #383C46;
+  --blockquote-border-color: #383C46;
+  --blockquote-background: rgba(44, 48, 58, 0.5);
+  --blockquote-color: #8B8780;
+  --table-border-color: #383C46;
+  --table-header-background: #252830;
+  --table-row-background-hover: rgba(212, 148, 107, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(94, 90, 84, 0.35);
+  --scrollbar-active-thumb-bg: rgba(94, 90, 84, 0.55);
+  --input-border-color: #383C46;
+  --input-background: #252830;
+  --button-background: #D4946B;
+  --button-color: #1E2127;
+  --highlight-background: rgba(212, 148, 107, 0.2);
+  --text-highlight-bg: rgba(212, 148, 107, 0.2);
+  --text-selection: rgba(212, 148, 107, 0.15);
+  --titlebar-background: #252830;
+  --titlebar-background-focused: #252830;
+  --tab-background-active: #1E2127;
+  --tab-text-color-active: #D4946B;
+  --tab-text-color: #8B8780;
+  --status-bar-background: #252830;
+  --status-bar-text-color: #8B8780;
+  --vault-name-color: #8B8780;
+  --herstel-folder-1: #D4946B;
+  --herstel-folder-2: #D4AD6B;
+  --herstel-folder-3: #9BAF6B;
+  --herstel-folder-4: #6BAF8B;
+  --herstel-folder-5: #6B9FBF;
+  --herstel-folder-6: #9B8BBF;
+  --herstel-folder-7: #BF7BAB;
+  --herstel-folder-8: #AF9B6B;
+}
+
+/* ---------- Nord ---------- */
+
+body.theme-light.herstel-nord {
+  --background-primary: #ECEFF4;
+  --background-secondary: #E5E9F0;
+  --background-tertiary: #D8DEE9;
+  --background-modifier-form-field: #ECEFF4;
+  --background-modifier-border: #D1D7E3;
+  --background-modifier-border-hover: #C0C8D8;
+  --background-modifier-border-focus: #5E81AC;
+  --background-modifier-hover: rgba(94, 129, 172, 0.08);
+  --background-modifier-active-hover: rgba(94, 129, 172, 0.12);
+  --background-modifier-success: rgba(163, 190, 140, 0.15);
+  --background-modifier-error: rgba(191, 97, 106, 0.15);
+  --text-normal: #2E3440;
+  --text-muted: #4C566A;
+  --text-faint: #7B88A1;
+  --text-success: #A3BE8C;
+  --text-error: #BF616A;
+  --text-warning: #D08770;
+  --text-accent: #5E81AC;
+  --text-accent-hover: #4E6F96;
+  --interactive-accent: #5E81AC;
+  --interactive-accent-hover: #4E6F96;
+  --interactive-normal: #E5E9F0;
+  --interactive-hover: #D8DEE9;
+  --interactive-active: #D1D7E3;
+  --divider-color: #D1D7E3;
+  --border-color: #D1D7E3;
+  --h1-color: #BF616A;
+  --h2-color: #D08770;
+  --h3-color: #A3BE8C;
+  --h4-color: #88C0D0;
+  --h5-color: #5E81AC;
+  --h6-color: #B48EAD;
+  --code-background: #D8DEE9;
+  --code-normal: #2E3440;
+  --code-comment: #7B88A1;
+  --code-function: #A3BE8C;
+  --code-keyword: #5E81AC;
+  --code-operator: #4C566A;
+  --code-punctuation: #4C566A;
+  --code-property: #88C0D0;
+  --code-string: #A3BE8C;
+  --code-tag: #BF616A;
+  --code-value: #D08770;
+  --link-color: #5E81AC;
+  --link-color-hover: #4E6F96;
+  --link-external-color: #5E81AC;
+  --link-external-color-hover: #4E6F96;
+  --link-unresolved-color: #7B88A1;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #5E81AC;
+  --tag-background: rgba(94, 129, 172, 0.1);
+  --tag-border-color: rgba(94, 129, 172, 0.2);
+  --checkbox-color: #A3BE8C;
+  --checkbox-border-color: #D1D7E3;
+  --nav-item-color: #2E3440;
+  --nav-item-background-hover: rgba(94, 129, 172, 0.08);
+  --nav-item-background-active: rgba(94, 129, 172, 0.12);
+  --nav-indentation-guide-color: #D1D7E3;
+  --blockquote-border-color: #D1D7E3;
+  --blockquote-background: rgba(216, 222, 233, 0.5);
+  --blockquote-color: #4C566A;
+  --table-border-color: #D1D7E3;
+  --table-header-background: #E5E9F0;
+  --table-row-background-hover: rgba(94, 129, 172, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(123, 136, 161, 0.35);
+  --scrollbar-active-thumb-bg: rgba(123, 136, 161, 0.55);
+  --input-border-color: #D1D7E3;
+  --input-background: #ECEFF4;
+  --button-background: #5E81AC;
+  --button-color: #ECEFF4;
+  --highlight-background: rgba(94, 129, 172, 0.2);
+  --text-highlight-bg: rgba(94, 129, 172, 0.2);
+  --text-selection: rgba(94, 129, 172, 0.15);
+  --titlebar-background: #E5E9F0;
+  --titlebar-background-focused: #E5E9F0;
+  --tab-background-active: #ECEFF4;
+  --tab-text-color-active: #5E81AC;
+  --tab-text-color: #4C566A;
+  --status-bar-background: #E5E9F0;
+  --status-bar-text-color: #4C566A;
+  --vault-name-color: #4C566A;
+  --herstel-folder-1: #BF616A;
+  --herstel-folder-2: #D08770;
+  --herstel-folder-3: #EBCB8B;
+  --herstel-folder-4: #A3BE8C;
+  --herstel-folder-5: #88C0D0;
+  --herstel-folder-6: #5E81AC;
+  --herstel-folder-7: #B48EAD;
+  --herstel-folder-8: #8FBCBB;
+}
+
+body.theme-dark.herstel-nord {
+  --background-primary: #2E3440;
+  --background-secondary: #3B4252;
+  --background-tertiary: #434C5E;
+  --background-modifier-form-field: #3B4252;
+  --background-modifier-border: #4C566A;
+  --background-modifier-border-hover: #5A6478;
+  --background-modifier-border-focus: #88C0D0;
+  --background-modifier-hover: rgba(136, 192, 208, 0.08);
+  --background-modifier-active-hover: rgba(136, 192, 208, 0.12);
+  --background-modifier-success: rgba(163, 190, 140, 0.15);
+  --background-modifier-error: rgba(191, 97, 106, 0.15);
+  --text-normal: #ECEFF4;
+  --text-muted: #A5ADBD;
+  --text-faint: #6B7389;
+  --text-success: #A3BE8C;
+  --text-error: #BF616A;
+  --text-warning: #D08770;
+  --text-accent: #88C0D0;
+  --text-accent-hover: #9BD0DE;
+  --interactive-accent: #88C0D0;
+  --interactive-accent-hover: #9BD0DE;
+  --interactive-normal: #3B4252;
+  --interactive-hover: #434C5E;
+  --interactive-active: #4C566A;
+  --divider-color: #4C566A;
+  --border-color: #4C566A;
+  --h1-color: #BF616A;
+  --h2-color: #D08770;
+  --h3-color: #A3BE8C;
+  --h4-color: #88C0D0;
+  --h5-color: #81A1C1;
+  --h6-color: #B48EAD;
+  --code-background: #434C5E;
+  --code-normal: #ECEFF4;
+  --code-comment: #6B7389;
+  --code-function: #A3BE8C;
+  --code-keyword: #81A1C1;
+  --code-operator: #A5ADBD;
+  --code-punctuation: #A5ADBD;
+  --code-property: #88C0D0;
+  --code-string: #A3BE8C;
+  --code-tag: #BF616A;
+  --code-value: #D08770;
+  --link-color: #88C0D0;
+  --link-color-hover: #9BD0DE;
+  --link-external-color: #88C0D0;
+  --link-external-color-hover: #9BD0DE;
+  --link-unresolved-color: #6B7389;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #88C0D0;
+  --tag-background: rgba(136, 192, 208, 0.1);
+  --tag-border-color: rgba(136, 192, 208, 0.2);
+  --checkbox-color: #A3BE8C;
+  --checkbox-border-color: #4C566A;
+  --nav-item-color: #ECEFF4;
+  --nav-item-background-hover: rgba(136, 192, 208, 0.08);
+  --nav-item-background-active: rgba(136, 192, 208, 0.12);
+  --nav-indentation-guide-color: #4C566A;
+  --blockquote-border-color: #4C566A;
+  --blockquote-background: rgba(67, 76, 94, 0.5);
+  --blockquote-color: #A5ADBD;
+  --table-border-color: #4C566A;
+  --table-header-background: #3B4252;
+  --table-row-background-hover: rgba(136, 192, 208, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(107, 115, 137, 0.35);
+  --scrollbar-active-thumb-bg: rgba(107, 115, 137, 0.55);
+  --input-border-color: #4C566A;
+  --input-background: #3B4252;
+  --button-background: #88C0D0;
+  --button-color: #2E3440;
+  --highlight-background: rgba(136, 192, 208, 0.2);
+  --text-highlight-bg: rgba(136, 192, 208, 0.2);
+  --text-selection: rgba(136, 192, 208, 0.15);
+  --titlebar-background: #3B4252;
+  --titlebar-background-focused: #3B4252;
+  --tab-background-active: #2E3440;
+  --tab-text-color-active: #88C0D0;
+  --tab-text-color: #A5ADBD;
+  --status-bar-background: #3B4252;
+  --status-bar-text-color: #A5ADBD;
+  --vault-name-color: #A5ADBD;
+  --herstel-folder-1: #BF616A;
+  --herstel-folder-2: #D08770;
+  --herstel-folder-3: #EBCB8B;
+  --herstel-folder-4: #A3BE8C;
+  --herstel-folder-5: #88C0D0;
+  --herstel-folder-6: #5E81AC;
+  --herstel-folder-7: #B48EAD;
+  --herstel-folder-8: #8FBCBB;
+}
+
+/* ---------- Gruvbox ---------- */
+
+body.theme-light.herstel-gruvbox {
+  --background-primary: #FBF1C7;
+  --background-secondary: #F2E5BC;
+  --background-tertiary: #EBDBB2;
+  --background-modifier-form-field: #FBF1C7;
+  --background-modifier-border: #D5C4A1;
+  --background-modifier-border-hover: #C4B393;
+  --background-modifier-border-focus: #AF3A03;
+  --background-modifier-hover: rgba(175, 58, 3, 0.08);
+  --background-modifier-active-hover: rgba(175, 58, 3, 0.12);
+  --background-modifier-success: rgba(121, 116, 14, 0.15);
+  --background-modifier-error: rgba(204, 36, 29, 0.15);
+  --text-normal: #3C3836;
+  --text-muted: #665C54;
+  --text-faint: #928374;
+  --text-success: #79740E;
+  --text-error: #CC241D;
+  --text-warning: #D65D0E;
+  --text-accent: #AF3A03;
+  --text-accent-hover: #9D3403;
+  --interactive-accent: #AF3A03;
+  --interactive-accent-hover: #9D3403;
+  --interactive-normal: #F2E5BC;
+  --interactive-hover: #EBDBB2;
+  --interactive-active: #D5C4A1;
+  --divider-color: #D5C4A1;
+  --border-color: #D5C4A1;
+  --h1-color: #9D0006;
+  --h2-color: #AF3A03;
+  --h3-color: #79740E;
+  --h4-color: #427B58;
+  --h5-color: #076678;
+  --h6-color: #8F3F71;
+  --code-background: #EBDBB2;
+  --code-normal: #3C3836;
+  --code-comment: #928374;
+  --code-function: #79740E;
+  --code-keyword: #9D0006;
+  --code-operator: #665C54;
+  --code-punctuation: #665C54;
+  --code-property: #076678;
+  --code-string: #79740E;
+  --code-tag: #AF3A03;
+  --code-value: #D65D0E;
+  --link-color: #076678;
+  --link-color-hover: #065566;
+  --link-external-color: #076678;
+  --link-external-color-hover: #065566;
+  --link-unresolved-color: #928374;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #AF3A03;
+  --tag-background: rgba(175, 58, 3, 0.1);
+  --tag-border-color: rgba(175, 58, 3, 0.2);
+  --checkbox-color: #79740E;
+  --checkbox-border-color: #D5C4A1;
+  --nav-item-color: #3C3836;
+  --nav-item-background-hover: rgba(175, 58, 3, 0.08);
+  --nav-item-background-active: rgba(175, 58, 3, 0.12);
+  --nav-indentation-guide-color: #D5C4A1;
+  --blockquote-border-color: #D5C4A1;
+  --blockquote-background: rgba(235, 219, 178, 0.5);
+  --blockquote-color: #665C54;
+  --table-border-color: #D5C4A1;
+  --table-header-background: #F2E5BC;
+  --table-row-background-hover: rgba(175, 58, 3, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(146, 131, 116, 0.35);
+  --scrollbar-active-thumb-bg: rgba(146, 131, 116, 0.55);
+  --input-border-color: #D5C4A1;
+  --input-background: #FBF1C7;
+  --button-background: #AF3A03;
+  --button-color: #FBF1C7;
+  --highlight-background: rgba(175, 58, 3, 0.2);
+  --text-highlight-bg: rgba(175, 58, 3, 0.2);
+  --text-selection: rgba(175, 58, 3, 0.15);
+  --titlebar-background: #F2E5BC;
+  --titlebar-background-focused: #F2E5BC;
+  --tab-background-active: #FBF1C7;
+  --tab-text-color-active: #AF3A03;
+  --tab-text-color: #665C54;
+  --status-bar-background: #F2E5BC;
+  --status-bar-text-color: #665C54;
+  --vault-name-color: #665C54;
+  --herstel-folder-1: #CC241D;
+  --herstel-folder-2: #D65D0E;
+  --herstel-folder-3: #D79921;
+  --herstel-folder-4: #98971A;
+  --herstel-folder-5: #689D6A;
+  --herstel-folder-6: #458588;
+  --herstel-folder-7: #B16286;
+  --herstel-folder-8: #A89984;
+}
+
+body.theme-dark.herstel-gruvbox {
+  --background-primary: #282828;
+  --background-secondary: #32302F;
+  --background-tertiary: #3C3836;
+  --background-modifier-form-field: #32302F;
+  --background-modifier-border: #504945;
+  --background-modifier-border-hover: #5E5550;
+  --background-modifier-border-focus: #FE8019;
+  --background-modifier-hover: rgba(254, 128, 25, 0.08);
+  --background-modifier-active-hover: rgba(254, 128, 25, 0.12);
+  --background-modifier-success: rgba(184, 187, 38, 0.15);
+  --background-modifier-error: rgba(251, 73, 52, 0.15);
+  --text-normal: #EBDBB2;
+  --text-muted: #A89984;
+  --text-faint: #665C54;
+  --text-success: #B8BB26;
+  --text-error: #FB4934;
+  --text-warning: #FE8019;
+  --text-accent: #FE8019;
+  --text-accent-hover: #FE9A40;
+  --interactive-accent: #FE8019;
+  --interactive-accent-hover: #FE9A40;
+  --interactive-normal: #32302F;
+  --interactive-hover: #3C3836;
+  --interactive-active: #504945;
+  --divider-color: #504945;
+  --border-color: #504945;
+  --h1-color: #FB4934;
+  --h2-color: #FE8019;
+  --h3-color: #B8BB26;
+  --h4-color: #8EC07C;
+  --h5-color: #83A598;
+  --h6-color: #D3869B;
+  --code-background: #3C3836;
+  --code-normal: #EBDBB2;
+  --code-comment: #665C54;
+  --code-function: #B8BB26;
+  --code-keyword: #FB4934;
+  --code-operator: #A89984;
+  --code-punctuation: #A89984;
+  --code-property: #83A598;
+  --code-string: #B8BB26;
+  --code-tag: #FE8019;
+  --code-value: #FABD2F;
+  --link-color: #83A598;
+  --link-color-hover: #96B8AB;
+  --link-external-color: #83A598;
+  --link-external-color-hover: #96B8AB;
+  --link-unresolved-color: #665C54;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #FE8019;
+  --tag-background: rgba(254, 128, 25, 0.1);
+  --tag-border-color: rgba(254, 128, 25, 0.2);
+  --checkbox-color: #B8BB26;
+  --checkbox-border-color: #504945;
+  --nav-item-color: #EBDBB2;
+  --nav-item-background-hover: rgba(254, 128, 25, 0.08);
+  --nav-item-background-active: rgba(254, 128, 25, 0.12);
+  --nav-indentation-guide-color: #504945;
+  --blockquote-border-color: #504945;
+  --blockquote-background: rgba(60, 56, 54, 0.5);
+  --blockquote-color: #A89984;
+  --table-border-color: #504945;
+  --table-header-background: #32302F;
+  --table-row-background-hover: rgba(254, 128, 25, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(102, 92, 84, 0.35);
+  --scrollbar-active-thumb-bg: rgba(102, 92, 84, 0.55);
+  --input-border-color: #504945;
+  --input-background: #32302F;
+  --button-background: #FE8019;
+  --button-color: #282828;
+  --highlight-background: rgba(254, 128, 25, 0.2);
+  --text-highlight-bg: rgba(254, 128, 25, 0.2);
+  --text-selection: rgba(254, 128, 25, 0.15);
+  --titlebar-background: #32302F;
+  --titlebar-background-focused: #32302F;
+  --tab-background-active: #282828;
+  --tab-text-color-active: #FE8019;
+  --tab-text-color: #A89984;
+  --status-bar-background: #32302F;
+  --status-bar-text-color: #A89984;
+  --vault-name-color: #A89984;
+  --herstel-folder-1: #FB4934;
+  --herstel-folder-2: #FE8019;
+  --herstel-folder-3: #FABD2F;
+  --herstel-folder-4: #B8BB26;
+  --herstel-folder-5: #8EC07C;
+  --herstel-folder-6: #83A598;
+  --herstel-folder-7: #D3869B;
+  --herstel-folder-8: #BDAE93;
+}
+
+/* ---------- Catppuccin ---------- */
+
+body.theme-light.herstel-catppuccin {
+  --background-primary: #EFF1F5;
+  --background-secondary: #E6E9EF;
+  --background-tertiary: #DCE0E8;
+  --background-modifier-form-field: #EFF1F5;
+  --background-modifier-border: #CCD0DA;
+  --background-modifier-border-hover: #BCC0CC;
+  --background-modifier-border-focus: #E64553;
+  --background-modifier-hover: rgba(230, 69, 83, 0.08);
+  --background-modifier-active-hover: rgba(230, 69, 83, 0.12);
+  --background-modifier-success: rgba(64, 160, 43, 0.15);
+  --background-modifier-error: rgba(230, 69, 83, 0.15);
+  --text-normal: #4C4F69;
+  --text-muted: #6C6F85;
+  --text-faint: #9CA0B0;
+  --text-success: #40A02B;
+  --text-error: #E64553;
+  --text-warning: #FE640B;
+  --text-accent: #E64553;
+  --text-accent-hover: #D33B49;
+  --interactive-accent: #E64553;
+  --interactive-accent-hover: #D33B49;
+  --interactive-normal: #E6E9EF;
+  --interactive-hover: #DCE0E8;
+  --interactive-active: #CCD0DA;
+  --divider-color: #CCD0DA;
+  --border-color: #CCD0DA;
+  --h1-color: #E64553;
+  --h2-color: #DF8E1D;
+  --h3-color: #40A02B;
+  --h4-color: #209FB5;
+  --h5-color: #7287FD;
+  --h6-color: #8839EF;
+  --code-background: #DCE0E8;
+  --code-normal: #4C4F69;
+  --code-comment: #9CA0B0;
+  --code-function: #40A02B;
+  --code-keyword: #E64553;
+  --code-operator: #6C6F85;
+  --code-punctuation: #6C6F85;
+  --code-property: #209FB5;
+  --code-string: #40A02B;
+  --code-tag: #E64553;
+  --code-value: #FE640B;
+  --link-color: #7287FD;
+  --link-color-hover: #6275EB;
+  --link-external-color: #7287FD;
+  --link-external-color-hover: #6275EB;
+  --link-unresolved-color: #9CA0B0;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #E64553;
+  --tag-background: rgba(230, 69, 83, 0.1);
+  --tag-border-color: rgba(230, 69, 83, 0.2);
+  --checkbox-color: #40A02B;
+  --checkbox-border-color: #CCD0DA;
+  --nav-item-color: #4C4F69;
+  --nav-item-background-hover: rgba(230, 69, 83, 0.08);
+  --nav-item-background-active: rgba(230, 69, 83, 0.12);
+  --nav-indentation-guide-color: #CCD0DA;
+  --blockquote-border-color: #CCD0DA;
+  --blockquote-background: rgba(220, 224, 232, 0.5);
+  --blockquote-color: #6C6F85;
+  --table-border-color: #CCD0DA;
+  --table-header-background: #E6E9EF;
+  --table-row-background-hover: rgba(230, 69, 83, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(156, 160, 176, 0.35);
+  --scrollbar-active-thumb-bg: rgba(156, 160, 176, 0.55);
+  --input-border-color: #CCD0DA;
+  --input-background: #EFF1F5;
+  --button-background: #E64553;
+  --button-color: #EFF1F5;
+  --highlight-background: rgba(230, 69, 83, 0.2);
+  --text-highlight-bg: rgba(230, 69, 83, 0.2);
+  --text-selection: rgba(230, 69, 83, 0.15);
+  --titlebar-background: #E6E9EF;
+  --titlebar-background-focused: #E6E9EF;
+  --tab-background-active: #EFF1F5;
+  --tab-text-color-active: #E64553;
+  --tab-text-color: #6C6F85;
+  --status-bar-background: #E6E9EF;
+  --status-bar-text-color: #6C6F85;
+  --vault-name-color: #6C6F85;
+  --herstel-folder-1: #E64553;
+  --herstel-folder-2: #FE640B;
+  --herstel-folder-3: #DF8E1D;
+  --herstel-folder-4: #40A02B;
+  --herstel-folder-5: #209FB5;
+  --herstel-folder-6: #7287FD;
+  --herstel-folder-7: #8839EF;
+  --herstel-folder-8: #EA76CB;
+}
+
+body.theme-dark.herstel-catppuccin {
+  --background-primary: #1E1E2E;
+  --background-secondary: #252536;
+  --background-tertiary: #313244;
+  --background-modifier-form-field: #252536;
+  --background-modifier-border: #45475A;
+  --background-modifier-border-hover: #525468;
+  --background-modifier-border-focus: #F38BA8;
+  --background-modifier-hover: rgba(243, 139, 168, 0.08);
+  --background-modifier-active-hover: rgba(243, 139, 168, 0.12);
+  --background-modifier-success: rgba(166, 227, 161, 0.15);
+  --background-modifier-error: rgba(243, 139, 168, 0.15);
+  --text-normal: #CDD6F4;
+  --text-muted: #A6ADC8;
+  --text-faint: #6C7086;
+  --text-success: #A6E3A1;
+  --text-error: #F38BA8;
+  --text-warning: #FAB387;
+  --text-accent: #F38BA8;
+  --text-accent-hover: #F5A0B8;
+  --interactive-accent: #F38BA8;
+  --interactive-accent-hover: #F5A0B8;
+  --interactive-normal: #252536;
+  --interactive-hover: #313244;
+  --interactive-active: #45475A;
+  --divider-color: #45475A;
+  --border-color: #45475A;
+  --h1-color: #F38BA8;
+  --h2-color: #F9E2AF;
+  --h3-color: #A6E3A1;
+  --h4-color: #89DCEB;
+  --h5-color: #89B4FA;
+  --h6-color: #CBA6F7;
+  --code-background: #313244;
+  --code-normal: #CDD6F4;
+  --code-comment: #6C7086;
+  --code-function: #A6E3A1;
+  --code-keyword: #F38BA8;
+  --code-operator: #A6ADC8;
+  --code-punctuation: #A6ADC8;
+  --code-property: #89DCEB;
+  --code-string: #A6E3A1;
+  --code-tag: #F38BA8;
+  --code-value: #FAB387;
+  --link-color: #89B4FA;
+  --link-color-hover: #9DC2FB;
+  --link-external-color: #89B4FA;
+  --link-external-color-hover: #9DC2FB;
+  --link-unresolved-color: #6C7086;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #F38BA8;
+  --tag-background: rgba(243, 139, 168, 0.1);
+  --tag-border-color: rgba(243, 139, 168, 0.2);
+  --checkbox-color: #A6E3A1;
+  --checkbox-border-color: #45475A;
+  --nav-item-color: #CDD6F4;
+  --nav-item-background-hover: rgba(243, 139, 168, 0.08);
+  --nav-item-background-active: rgba(243, 139, 168, 0.12);
+  --nav-indentation-guide-color: #45475A;
+  --blockquote-border-color: #45475A;
+  --blockquote-background: rgba(49, 50, 68, 0.5);
+  --blockquote-color: #A6ADC8;
+  --table-border-color: #45475A;
+  --table-header-background: #252536;
+  --table-row-background-hover: rgba(243, 139, 168, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(108, 112, 134, 0.35);
+  --scrollbar-active-thumb-bg: rgba(108, 112, 134, 0.55);
+  --input-border-color: #45475A;
+  --input-background: #252536;
+  --button-background: #F38BA8;
+  --button-color: #1E1E2E;
+  --highlight-background: rgba(243, 139, 168, 0.2);
+  --text-highlight-bg: rgba(243, 139, 168, 0.2);
+  --text-selection: rgba(243, 139, 168, 0.15);
+  --titlebar-background: #252536;
+  --titlebar-background-focused: #252536;
+  --tab-background-active: #1E1E2E;
+  --tab-text-color-active: #F38BA8;
+  --tab-text-color: #A6ADC8;
+  --status-bar-background: #252536;
+  --status-bar-text-color: #A6ADC8;
+  --vault-name-color: #A6ADC8;
+  --herstel-folder-1: #F38BA8;
+  --herstel-folder-2: #FAB387;
+  --herstel-folder-3: #F9E2AF;
+  --herstel-folder-4: #A6E3A1;
+  --herstel-folder-5: #89DCEB;
+  --herstel-folder-6: #89B4FA;
+  --herstel-folder-7: #CBA6F7;
+  --herstel-folder-8: #F5C2E7;
+}
+
+/* ---------- Rosé Pine ---------- */
+
+body.theme-light.herstel-rosepine {
+  --background-primary: #FAF4ED;
+  --background-secondary: #F2E9E1;
+  --background-tertiary: #EBE0D8;
+  --background-modifier-form-field: #FAF4ED;
+  --background-modifier-border: #DFD7CE;
+  --background-modifier-border-hover: #D0C6BC;
+  --background-modifier-border-focus: #D7827E;
+  --background-modifier-hover: rgba(215, 130, 126, 0.08);
+  --background-modifier-active-hover: rgba(215, 130, 126, 0.12);
+  --background-modifier-success: rgba(86, 148, 159, 0.15);
+  --background-modifier-error: rgba(180, 99, 122, 0.15);
+  --text-normal: #575279;
+  --text-muted: #797593;
+  --text-faint: #9893A5;
+  --text-success: #56949F;
+  --text-error: #B4637A;
+  --text-warning: #EA9D34;
+  --text-accent: #D7827E;
+  --text-accent-hover: #C7726E;
+  --interactive-accent: #D7827E;
+  --interactive-accent-hover: #C7726E;
+  --interactive-normal: #F2E9E1;
+  --interactive-hover: #EBE0D8;
+  --interactive-active: #DFD7CE;
+  --divider-color: #DFD7CE;
+  --border-color: #DFD7CE;
+  --h1-color: #B4637A;
+  --h2-color: #EA9D34;
+  --h3-color: #56949F;
+  --h4-color: #286983;
+  --h5-color: #907AA9;
+  --h6-color: #D7827E;
+  --code-background: #EBE0D8;
+  --code-normal: #575279;
+  --code-comment: #9893A5;
+  --code-function: #56949F;
+  --code-keyword: #B4637A;
+  --code-operator: #797593;
+  --code-punctuation: #797593;
+  --code-property: #286983;
+  --code-string: #56949F;
+  --code-tag: #D7827E;
+  --code-value: #EA9D34;
+  --link-color: #907AA9;
+  --link-color-hover: #806A99;
+  --link-external-color: #907AA9;
+  --link-external-color-hover: #806A99;
+  --link-unresolved-color: #9893A5;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #D7827E;
+  --tag-background: rgba(215, 130, 126, 0.1);
+  --tag-border-color: rgba(215, 130, 126, 0.2);
+  --checkbox-color: #56949F;
+  --checkbox-border-color: #DFD7CE;
+  --nav-item-color: #575279;
+  --nav-item-background-hover: rgba(215, 130, 126, 0.08);
+  --nav-item-background-active: rgba(215, 130, 126, 0.12);
+  --nav-indentation-guide-color: #DFD7CE;
+  --blockquote-border-color: #DFD7CE;
+  --blockquote-background: rgba(235, 224, 216, 0.5);
+  --blockquote-color: #797593;
+  --table-border-color: #DFD7CE;
+  --table-header-background: #F2E9E1;
+  --table-row-background-hover: rgba(215, 130, 126, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(152, 147, 165, 0.35);
+  --scrollbar-active-thumb-bg: rgba(152, 147, 165, 0.55);
+  --input-border-color: #DFD7CE;
+  --input-background: #FAF4ED;
+  --button-background: #D7827E;
+  --button-color: #FAF4ED;
+  --highlight-background: rgba(215, 130, 126, 0.2);
+  --text-highlight-bg: rgba(215, 130, 126, 0.2);
+  --text-selection: rgba(215, 130, 126, 0.15);
+  --titlebar-background: #F2E9E1;
+  --titlebar-background-focused: #F2E9E1;
+  --tab-background-active: #FAF4ED;
+  --tab-text-color-active: #D7827E;
+  --tab-text-color: #797593;
+  --status-bar-background: #F2E9E1;
+  --status-bar-text-color: #797593;
+  --vault-name-color: #797593;
+  --herstel-folder-1: #D7827E;
+  --herstel-folder-2: #EA9D34;
+  --herstel-folder-3: #56949F;
+  --herstel-folder-4: #907AA9;
+  --herstel-folder-5: #B4637A;
+  --herstel-folder-6: #286983;
+  --herstel-folder-7: #D7827E;
+  --herstel-folder-8: #56949F;
+}
+
+body.theme-dark.herstel-rosepine {
+  --background-primary: #191724;
+  --background-secondary: #1F1D2E;
+  --background-tertiary: #26233A;
+  --background-modifier-form-field: #1F1D2E;
+  --background-modifier-border: #393552;
+  --background-modifier-border-hover: #464060;
+  --background-modifier-border-focus: #EBBCBA;
+  --background-modifier-hover: rgba(235, 188, 186, 0.08);
+  --background-modifier-active-hover: rgba(235, 188, 186, 0.12);
+  --background-modifier-success: rgba(156, 207, 216, 0.15);
+  --background-modifier-error: rgba(235, 111, 146, 0.15);
+  --text-normal: #E0DEF4;
+  --text-muted: #908CAA;
+  --text-faint: #6E6A86;
+  --text-success: #9CCFD8;
+  --text-error: #EB6F92;
+  --text-warning: #F6C177;
+  --text-accent: #EBBCBA;
+  --text-accent-hover: #F0CCC9;
+  --interactive-accent: #EBBCBA;
+  --interactive-accent-hover: #F0CCC9;
+  --interactive-normal: #1F1D2E;
+  --interactive-hover: #26233A;
+  --interactive-active: #393552;
+  --divider-color: #393552;
+  --border-color: #393552;
+  --h1-color: #EB6F92;
+  --h2-color: #F6C177;
+  --h3-color: #9CCFD8;
+  --h4-color: #31748F;
+  --h5-color: #C4A7E7;
+  --h6-color: #EBBCBA;
+  --code-background: #26233A;
+  --code-normal: #E0DEF4;
+  --code-comment: #6E6A86;
+  --code-function: #9CCFD8;
+  --code-keyword: #EB6F92;
+  --code-operator: #908CAA;
+  --code-punctuation: #908CAA;
+  --code-property: #31748F;
+  --code-string: #9CCFD8;
+  --code-tag: #EBBCBA;
+  --code-value: #F6C177;
+  --link-color: #C4A7E7;
+  --link-color-hover: #D0B9ED;
+  --link-external-color: #C4A7E7;
+  --link-external-color-hover: #D0B9ED;
+  --link-unresolved-color: #6E6A86;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #EBBCBA;
+  --tag-background: rgba(235, 188, 186, 0.1);
+  --tag-border-color: rgba(235, 188, 186, 0.2);
+  --checkbox-color: #9CCFD8;
+  --checkbox-border-color: #393552;
+  --nav-item-color: #E0DEF4;
+  --nav-item-background-hover: rgba(235, 188, 186, 0.08);
+  --nav-item-background-active: rgba(235, 188, 186, 0.12);
+  --nav-indentation-guide-color: #393552;
+  --blockquote-border-color: #393552;
+  --blockquote-background: rgba(38, 35, 58, 0.5);
+  --blockquote-color: #908CAA;
+  --table-border-color: #393552;
+  --table-header-background: #1F1D2E;
+  --table-row-background-hover: rgba(235, 188, 186, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(110, 106, 134, 0.35);
+  --scrollbar-active-thumb-bg: rgba(110, 106, 134, 0.55);
+  --input-border-color: #393552;
+  --input-background: #1F1D2E;
+  --button-background: #EBBCBA;
+  --button-color: #191724;
+  --highlight-background: rgba(235, 188, 186, 0.2);
+  --text-highlight-bg: rgba(235, 188, 186, 0.2);
+  --text-selection: rgba(235, 188, 186, 0.15);
+  --titlebar-background: #1F1D2E;
+  --titlebar-background-focused: #1F1D2E;
+  --tab-background-active: #191724;
+  --tab-text-color-active: #EBBCBA;
+  --tab-text-color: #908CAA;
+  --status-bar-background: #1F1D2E;
+  --status-bar-text-color: #908CAA;
+  --vault-name-color: #908CAA;
+  --herstel-folder-1: #EBBCBA;
+  --herstel-folder-2: #F6C177;
+  --herstel-folder-3: #9CCFD8;
+  --herstel-folder-4: #C4A7E7;
+  --herstel-folder-5: #EB6F92;
+  --herstel-folder-6: #31748F;
+  --herstel-folder-7: #EBBCBA;
+  --herstel-folder-8: #9CCFD8;
+}
+
+/* ---------- Tokyo Night ---------- */
+
+body.theme-light.herstel-tokyonight {
+  --background-primary: #D5D6DB;
+  --background-secondary: #CBCCD1;
+  --background-tertiary: #C0C1C7;
+  --background-modifier-form-field: #D5D6DB;
+  --background-modifier-border: #B8B9BF;
+  --background-modifier-border-hover: #A8A9B0;
+  --background-modifier-border-focus: #8C6C3E;
+  --background-modifier-hover: rgba(140, 108, 62, 0.08);
+  --background-modifier-active-hover: rgba(140, 108, 62, 0.12);
+  --background-modifier-success: rgba(51, 99, 92, 0.15);
+  --background-modifier-error: rgba(140, 67, 81, 0.15);
+  --text-normal: #343B59;
+  --text-muted: #4C5272;
+  --text-faint: #7A7F95;
+  --text-success: #33635C;
+  --text-error: #8C4351;
+  --text-warning: #965027;
+  --text-accent: #8C6C3E;
+  --text-accent-hover: #7A5E35;
+  --interactive-accent: #8C6C3E;
+  --interactive-accent-hover: #7A5E35;
+  --interactive-normal: #CBCCD1;
+  --interactive-hover: #C0C1C7;
+  --interactive-active: #B8B9BF;
+  --divider-color: #B8B9BF;
+  --border-color: #B8B9BF;
+  --h1-color: #8C4351;
+  --h2-color: #8F5E15;
+  --h3-color: #33635C;
+  --h4-color: #166775;
+  --h5-color: #34548A;
+  --h6-color: #5A4A78;
+  --code-background: #C0C1C7;
+  --code-normal: #343B59;
+  --code-comment: #7A7F95;
+  --code-function: #33635C;
+  --code-keyword: #8C4351;
+  --code-operator: #4C5272;
+  --code-punctuation: #4C5272;
+  --code-property: #166775;
+  --code-string: #33635C;
+  --code-tag: #8C6C3E;
+  --code-value: #965027;
+  --link-color: #34548A;
+  --link-color-hover: #2C4676;
+  --link-external-color: #34548A;
+  --link-external-color-hover: #2C4676;
+  --link-unresolved-color: #7A7F95;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #8C6C3E;
+  --tag-background: rgba(140, 108, 62, 0.1);
+  --tag-border-color: rgba(140, 108, 62, 0.2);
+  --checkbox-color: #33635C;
+  --checkbox-border-color: #B8B9BF;
+  --nav-item-color: #343B59;
+  --nav-item-background-hover: rgba(140, 108, 62, 0.08);
+  --nav-item-background-active: rgba(140, 108, 62, 0.12);
+  --nav-indentation-guide-color: #B8B9BF;
+  --blockquote-border-color: #B8B9BF;
+  --blockquote-background: rgba(192, 193, 199, 0.5);
+  --blockquote-color: #4C5272;
+  --table-border-color: #B8B9BF;
+  --table-header-background: #CBCCD1;
+  --table-row-background-hover: rgba(140, 108, 62, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(122, 127, 149, 0.35);
+  --scrollbar-active-thumb-bg: rgba(122, 127, 149, 0.55);
+  --input-border-color: #B8B9BF;
+  --input-background: #D5D6DB;
+  --button-background: #8C6C3E;
+  --button-color: #D5D6DB;
+  --highlight-background: rgba(140, 108, 62, 0.2);
+  --text-highlight-bg: rgba(140, 108, 62, 0.2);
+  --text-selection: rgba(140, 108, 62, 0.15);
+  --titlebar-background: #CBCCD1;
+  --titlebar-background-focused: #CBCCD1;
+  --tab-background-active: #D5D6DB;
+  --tab-text-color-active: #8C6C3E;
+  --tab-text-color: #4C5272;
+  --status-bar-background: #CBCCD1;
+  --status-bar-text-color: #4C5272;
+  --vault-name-color: #4C5272;
+  --herstel-folder-1: #8C4351;
+  --herstel-folder-2: #965027;
+  --herstel-folder-3: #8F5E15;
+  --herstel-folder-4: #33635C;
+  --herstel-folder-5: #166775;
+  --herstel-folder-6: #34548A;
+  --herstel-folder-7: #5A4A78;
+  --herstel-folder-8: #7E5B6A;
+}
+
+body.theme-dark.herstel-tokyonight {
+  --background-primary: #1A1B26;
+  --background-secondary: #1F2029;
+  --background-tertiary: #292A37;
+  --background-modifier-form-field: #1F2029;
+  --background-modifier-border: #3B3D57;
+  --background-modifier-border-hover: #484B65;
+  --background-modifier-border-focus: #E0AF68;
+  --background-modifier-hover: rgba(224, 175, 104, 0.08);
+  --background-modifier-active-hover: rgba(224, 175, 104, 0.12);
+  --background-modifier-success: rgba(158, 206, 106, 0.15);
+  --background-modifier-error: rgba(247, 118, 142, 0.15);
+  --text-normal: #A9B1D6;
+  --text-muted: #737AA2;
+  --text-faint: #545C7E;
+  --text-success: #9ECE6A;
+  --text-error: #F7768E;
+  --text-warning: #FF9E64;
+  --text-accent: #E0AF68;
+  --text-accent-hover: #E6BD80;
+  --interactive-accent: #E0AF68;
+  --interactive-accent-hover: #E6BD80;
+  --interactive-normal: #1F2029;
+  --interactive-hover: #292A37;
+  --interactive-active: #3B3D57;
+  --divider-color: #3B3D57;
+  --border-color: #3B3D57;
+  --h1-color: #F7768E;
+  --h2-color: #E0AF68;
+  --h3-color: #9ECE6A;
+  --h4-color: #73DACA;
+  --h5-color: #7AA2F7;
+  --h6-color: #BB9AF7;
+  --code-background: #292A37;
+  --code-normal: #A9B1D6;
+  --code-comment: #545C7E;
+  --code-function: #9ECE6A;
+  --code-keyword: #F7768E;
+  --code-operator: #737AA2;
+  --code-punctuation: #737AA2;
+  --code-property: #73DACA;
+  --code-string: #9ECE6A;
+  --code-tag: #E0AF68;
+  --code-value: #FF9E64;
+  --link-color: #7AA2F7;
+  --link-color-hover: #8DB2F8;
+  --link-external-color: #7AA2F7;
+  --link-external-color-hover: #8DB2F8;
+  --link-unresolved-color: #545C7E;
+  --link-unresolved-opacity: 0.8;
+  --tag-color: #E0AF68;
+  --tag-background: rgba(224, 175, 104, 0.1);
+  --tag-border-color: rgba(224, 175, 104, 0.2);
+  --checkbox-color: #9ECE6A;
+  --checkbox-border-color: #3B3D57;
+  --nav-item-color: #A9B1D6;
+  --nav-item-background-hover: rgba(224, 175, 104, 0.08);
+  --nav-item-background-active: rgba(224, 175, 104, 0.12);
+  --nav-indentation-guide-color: #3B3D57;
+  --blockquote-border-color: #3B3D57;
+  --blockquote-background: rgba(41, 42, 55, 0.5);
+  --blockquote-color: #737AA2;
+  --table-border-color: #3B3D57;
+  --table-header-background: #1F2029;
+  --table-row-background-hover: rgba(224, 175, 104, 0.06);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(84, 92, 126, 0.35);
+  --scrollbar-active-thumb-bg: rgba(84, 92, 126, 0.55);
+  --input-border-color: #3B3D57;
+  --input-background: #1F2029;
+  --button-background: #E0AF68;
+  --button-color: #1A1B26;
+  --highlight-background: rgba(224, 175, 104, 0.2);
+  --text-highlight-bg: rgba(224, 175, 104, 0.2);
+  --text-selection: rgba(224, 175, 104, 0.15);
+  --titlebar-background: #1F2029;
+  --titlebar-background-focused: #1F2029;
+  --tab-background-active: #1A1B26;
+  --tab-text-color-active: #E0AF68;
+  --tab-text-color: #737AA2;
+  --status-bar-background: #1F2029;
+  --status-bar-text-color: #737AA2;
+  --vault-name-color: #737AA2;
+  --herstel-folder-1: #F7768E;
+  --herstel-folder-2: #FF9E64;
+  --herstel-folder-3: #E0AF68;
+  --herstel-folder-4: #9ECE6A;
+  --herstel-folder-5: #73DACA;
+  --herstel-folder-6: #7AA2F7;
+  --herstel-folder-7: #BB9AF7;
+  --herstel-folder-8: #C0A0DC;
+}
+
+
+/* ============================================
+   FONT CLASS TOGGLES
+   ============================================ */
+
+/* Heading fonts */
+body.herstel-heading-geist { --font-interface-theme: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; }
+body.herstel-heading-fira { --font-interface-theme: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+/* Body fonts */
+body.herstel-body-atkinson { --font-text-theme: 'Atkinson Hyperlegible', 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, sans-serif; }
+body.herstel-body-fira { --font-text-theme: 'Fira Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+/* Mono fonts */
+body.herstel-mono-jetbrains { --font-monospace-theme: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace; }
+body.herstel-mono-geist { --font-monospace-theme: 'Geist Mono', 'SF Mono', monospace; }
+body.herstel-mono-codenewroman { --font-monospace-theme: 'CodeNewRoman', 'Fira Code', 'SF Mono', monospace; }
+
+
+/* ============================================
+   TYPOGRAPHY (non-color, always active)
+   ============================================ */
+
+body {
+  /* Defaults (overridden by font class toggles above) */
+  --font-text-theme: 'Atkinson Hyperlegible', 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-interface-theme: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-monospace-theme: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+
+  --font-text-size: 16px;
+  --line-height-normal: 1.65;
+  --line-height-tight: 1.3;
+
+  --h1-size: 1.8em;
+  --h2-size: 1.5em;
+  --h3-size: 1.25em;
+  --h4-size: 1.1em;
+  --h5-size: 1.0em;
+  --h6-size: 0.9em;
+
+  --h1-weight: 700;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.cm-header {
+  font-family: var(--font-interface-theme);
+  letter-spacing: -0.02em;
+}
+
+.markdown-rendered h1 { margin-bottom: 0.6em; }
+.markdown-rendered h2 { margin-bottom: 0.5em; margin-top: 1.4em; }
+.markdown-rendered h3 { margin-bottom: 0.4em; margin-top: 1.2em; }
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 { margin-bottom: 0.3em; margin-top: 1.0em; }
+
+.markdown-rendered p {
+  margin-bottom: 0.75em;
+}
+
+.markdown-rendered code:not(pre code),
+.cm-inline-code {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  vertical-align: baseline;
+}
+
+.markdown-rendered pre,
+.cm-s-obsidian .HyperMD-codeblock {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.875em;
+  line-height: 1.55;
+  padding: 1em;
+  border-radius: 6px;
+}
+
+.markdown-rendered blockquote {
+  border-left-width: 3px;
+  padding: 0.5em 1em;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+
+strong, .cm-strong { font-weight: 600; }
+em, .cm-em { font-style: italic; }
+
+
+/* ============================================
+   SIDEBAR, NAVIGATION & CHROME
+   ============================================ */
+
+/* ---------- Colored Folders (togglable) ---------- */
+
+.herstel-colored-folders .nav-folder-title-content {
+  font-weight: 500;
+}
+
+.herstel-colored-folders .nav-folder:nth-child(8n+1) > .nav-folder-title > .nav-folder-collapse-indicator svg,
+.herstel-colored-folders .nav-folder:nth-child(8n+1) > .nav-folder-title .nav-folder-title-content { color: var(--herstel-folder-1); }
+.herstel-colored-folders .nav-folder:nth-child(8n+2) > .nav-folder-title > .nav-folder-collapse-indicator svg,
+.herstel-colored-folders .nav-folder:nth-child(8n+2) > .nav-folder-title .nav-folder-title-content { color: var(--herstel-folder-2); }
+.herstel-colored-folders .nav-folder:nth-child(8n+3) > .nav-folder-title > .nav-folder-collapse-indicator svg,
+.herstel-colored-folders .nav-folder:nth-child(8n+3) > .nav-folder-title .nav-folder-title-content { color: var(--herstel-folder-3); }
+.herstel-colored-folders .nav-folder:nth-child(8n+4) > .nav-folder-title > .nav-folder-collapse-indicator svg,
+.herstel-colored-folders .nav-folder:nth-child(8n+4) > .nav-folder-title .nav-folder-title-content { color: var(--herstel-folder-4); }
+.herstel-colored-folders .nav-folder:nth-child(8n+5) > .nav-folder-title > .nav-folder-collapse-indicator svg,
+.herstel-colored-folders .nav-folder:nth-child(8n+5) > .nav-folder-title .nav-folder-title-content { color: var(--herstel-folder-5); }
+.herstel-colored-folders .nav-folder:nth-child(8n+6) > .nav-folder-title > .nav-folder-collapse-indicator svg,
+.herstel-colored-folders .nav-folder:nth-child(8n+6) > .nav-folder-title .nav-folder-title-content { color: var(--herstel-folder-6); }
+.herstel-colored-folders .nav-folder:nth-child(8n+7) > .nav-folder-title > .nav-folder-collapse-indicator svg,
+.herstel-colored-folders .nav-folder:nth-child(8n+7) > .nav-folder-title .nav-folder-title-content { color: var(--herstel-folder-7); }
+.herstel-colored-folders .nav-folder:nth-child(8n+8) > .nav-folder-title > .nav-folder-collapse-indicator svg,
+.herstel-colored-folders .nav-folder:nth-child(8n+8) > .nav-folder-title .nav-folder-title-content { color: var(--herstel-folder-8); }
+
+/* ---------- Folder Shape: Pill ---------- */
+/* Rounded background tinted with the folder's color */
+
+.herstel-folders-pill .nav-folder-title {
+  border-radius: 6px;
+  padding: 2px 8px 2px 14px;
+  margin: 1px 4px;
+  transition: background 150ms ease;
+}
+
+.herstel-colored-folders.herstel-folders-pill .nav-folder:nth-child(8n+1) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-1) 12%, transparent); }
+.herstel-colored-folders.herstel-folders-pill .nav-folder:nth-child(8n+2) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-2) 12%, transparent); }
+.herstel-colored-folders.herstel-folders-pill .nav-folder:nth-child(8n+3) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-3) 12%, transparent); }
+.herstel-colored-folders.herstel-folders-pill .nav-folder:nth-child(8n+4) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-4) 12%, transparent); }
+.herstel-colored-folders.herstel-folders-pill .nav-folder:nth-child(8n+5) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-5) 12%, transparent); }
+.herstel-colored-folders.herstel-folders-pill .nav-folder:nth-child(8n+6) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-6) 12%, transparent); }
+.herstel-colored-folders.herstel-folders-pill .nav-folder:nth-child(8n+7) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-7) 12%, transparent); }
+.herstel-colored-folders.herstel-folders-pill .nav-folder:nth-child(8n+8) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-8) 12%, transparent); }
+
+/* Non-colored pill fallback */
+.herstel-folders-pill:not(.herstel-colored-folders) .nav-folder-title {
+  background: var(--background-modifier-hover);
+}
+
+/* ---------- Folder Shape: Card ---------- */
+/* Outlined folder shape with left accent stripe via ::before pseudo-element */
+
+.herstel-folders-card .nav-folder-title {
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 3px 8px 3px 18px;
+  margin: 2px 4px;
+  overflow: hidden;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+/* Accent stripe as overlay — doesn't affect layout */
+.herstel-folders-card .nav-folder-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--interactive-accent);
+  border-radius: 4px 0 0 4px;
+}
+
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+1) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-1) 6%, transparent); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+2) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-2) 6%, transparent); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+3) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-3) 6%, transparent); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+4) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-4) 6%, transparent); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+5) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-5) 6%, transparent); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+6) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-6) 6%, transparent); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+7) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-7) 6%, transparent); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+8) > .nav-folder-title { background: color-mix(in srgb, var(--herstel-folder-8) 6%, transparent); }
+
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+1) > .nav-folder-title::before { background: var(--herstel-folder-1); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+2) > .nav-folder-title::before { background: var(--herstel-folder-2); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+3) > .nav-folder-title::before { background: var(--herstel-folder-3); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+4) > .nav-folder-title::before { background: var(--herstel-folder-4); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+5) > .nav-folder-title::before { background: var(--herstel-folder-5); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+6) > .nav-folder-title::before { background: var(--herstel-folder-6); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+7) > .nav-folder-title::before { background: var(--herstel-folder-7); }
+.herstel-colored-folders.herstel-folders-card .nav-folder:nth-child(8n+8) > .nav-folder-title::before { background: var(--herstel-folder-8); }
+
+/* Non-colored card fallback */
+.herstel-folders-card:not(.herstel-colored-folders) .nav-folder-title {
+  background: var(--background-modifier-hover);
+}
+
+/* ---------- Active File in Sidebar ---------- */
+
+.nav-file-title.is-active {
+  background: var(--nav-item-background-active);
+  border-left: 2px solid var(--interactive-accent);
+  border-radius: 0;
+}
+
+.nav-file-title {
+  border-left: 2px solid transparent;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.nav-file-title:hover,
+.nav-folder-title:hover {
+  transition: background 150ms ease;
+}
+
+/* ---------- Tabs ---------- */
+
+.workspace-tab-header {
+  font-family: var(--font-interface-theme);
+  font-size: 12px;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.workspace-tab-header.is-active {
+  border-bottom: 2px solid var(--interactive-accent);
+}
+
+.workspace-tab-header:not(.is-active) {
+  opacity: 0.75;
+}
+
+.workspace-tab-header:not(.is-active):hover {
+  opacity: 1;
+}
+
+/* ---------- Status Bar ---------- */
+
+.status-bar {
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  border-top: 1px solid var(--divider-color);
+}
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb-bg); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-active-thumb-bg); }
+
+/* ---------- Vault Title ---------- */
+
+.nav-header .vault-name {
+  font-family: var(--font-interface-theme);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Ribbon ---------- */
+
+.workspace-ribbon {
+  background: var(--background-secondary);
+  border-right: 1px solid var(--divider-color);
+}
+
+.side-dock-ribbon-action {
+  color: var(--text-muted);
+  transition: color 150ms ease;
+}
+
+.side-dock-ribbon-action:hover {
+  color: var(--interactive-accent);
+}
+
+
+/* ============================================
+   EDITOR POLISH
+   ============================================ */
+
+/* ---------- Custom Checkboxes (togglable) ---------- */
+
+/* [x] Completed */
+.herstel-custom-checkboxes input[data-task="x"]:checked,
+.herstel-custom-checkboxes input[data-task="X"]:checked,
+.herstel-custom-checkboxes li[data-task="x"] > input:checked,
+.herstel-custom-checkboxes li[data-task="x"] > p > input:checked,
+.herstel-custom-checkboxes li[data-task="X"] > input:checked,
+.herstel-custom-checkboxes li[data-task="X"] > p > input:checked {
+  border-color: var(--checkbox-color);
+  background-color: var(--checkbox-color);
+  --checkbox-marker-color: var(--background-primary);
+}
+
+.herstel-custom-checkboxes .markdown-rendered li[data-task="x"],
+.herstel-custom-checkboxes .markdown-rendered li[data-task="X"],
+.herstel-custom-checkboxes .HyperMD-task-line[data-task="x"],
+.herstel-custom-checkboxes .HyperMD-task-line[data-task="X"] {
+  color: var(--text-muted);
+}
+
+/* [-] Cancelled */
+.herstel-custom-checkboxes input[data-task='-']:checked,
+.herstel-custom-checkboxes li[data-task='-'] > input:checked,
+.herstel-custom-checkboxes li[data-task='-'] > p > input:checked {
+  --checkbox-marker-color: transparent;
+  border: none;
+  border-radius: 0;
+  background-image: none;
+  background-color: var(--text-faint);
+  -webkit-mask-size: 100%;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Crect x='3' y='9' width='14' height='2' rx='1'/%3E%3C/svg%3E");
+}
+
+.herstel-custom-checkboxes .markdown-rendered li[data-task='-'],
+.herstel-custom-checkboxes .HyperMD-task-line[data-task='-'] {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+/* [/] In Progress */
+.herstel-custom-checkboxes input[data-task='/']:checked,
+.herstel-custom-checkboxes li[data-task='/'] > input:checked,
+.herstel-custom-checkboxes li[data-task='/'] > p > input:checked {
+  --checkbox-marker-color: transparent;
+  border: none;
+  border-radius: 0;
+  background-image: none;
+  background-color: var(--text-accent);
+  -webkit-mask-size: 100%;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' fill='none' stroke='currentColor' stroke-width='1.5'/%3E%3Cpath d='M10 2 A8 8 0 0 1 10 18 Z' fill='currentColor'/%3E%3C/svg%3E");
+}
+
+/* [!] Important */
+.herstel-custom-checkboxes input[data-task='!']:checked,
+.herstel-custom-checkboxes li[data-task='!'] > input:checked,
+.herstel-custom-checkboxes li[data-task='!'] > p > input:checked {
+  --checkbox-marker-color: transparent;
+  border: none;
+  border-radius: 0;
+  background-image: none;
+  background-color: var(--interactive-accent);
+  -webkit-mask-size: 100%;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z'/%3E%3Cline x1='12' y1='9' x2='12' y2='13'/%3E%3Cline x1='12' y1='17' x2='12.01' y2='17'/%3E%3C/svg%3E");
+}
+
+/* ---------- Frontmatter / Properties (togglable) ---------- */
+
+.herstel-styled-frontmatter .metadata-container {
+  background: var(--background-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 1em;
+  font-family: var(--font-monospace-theme);
+  font-size: 0.85em;
+}
+
+.herstel-styled-frontmatter .metadata-property-key {
+  color: var(--text-accent);
+  font-family: var(--font-monospace-theme);
+}
+
+.herstel-styled-frontmatter .metadata-property-value {
+  color: var(--text-normal);
+}
+
+.herstel-styled-frontmatter .cm-s-obsidian .cm-hmd-frontmatter {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.85em;
+}
+
+/* ---------- Active Line Highlighting (togglable) ---------- */
+
+.herstel-active-line .cm-active.cm-line {
+  background: rgba(var(--interactive-accent-rgb, 176, 112, 79), 0.08);
+  border-left: 2px solid rgba(var(--interactive-accent-rgb, 176, 112, 79), 0.25);
+  margin-left: -2px;
+}
+
+/* ---------- Callouts ---------- */
+
+.callout {
+  border-radius: 0 6px 6px 0;
+  border-left-width: 3px;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  padding: 10px 14px;
+  mix-blend-mode: normal;
+}
+
+.callout-title {
+  font-family: var(--font-interface-theme);
+  font-weight: 600;
+  font-size: 0.9em;
+  gap: 6px;
+}
+
+.callout-content {
+  font-size: 0.95em;
+}
+
+.callout[data-callout="info"],
+.callout[data-callout="note"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"] {
+  --callout-color: var(--text-accent);
+  background: rgba(107, 127, 160, 0.06);
+  border-left-color: var(--text-accent);
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"],
+.callout[data-callout="check"],
+.callout[data-callout="done"],
+.callout[data-callout="success"] {
+  --callout-color: var(--text-success);
+  background: rgba(123, 143, 107, 0.06);
+  border-left-color: var(--text-success);
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: var(--interactive-accent);
+  background: rgba(176, 112, 79, 0.06);
+  border-left-color: var(--interactive-accent);
+}
+
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"],
+.callout[data-callout="fail"],
+.callout[data-callout="failure"],
+.callout[data-callout="missing"] {
+  --callout-color: var(--text-error);
+  background: rgba(176, 79, 79, 0.06);
+  border-left-color: var(--text-error);
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"],
+.callout[data-callout="example"] {
+  --callout-color: var(--text-accent);
+  background: rgba(107, 127, 160, 0.06);
+  border-left-color: var(--text-accent);
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  --callout-color: var(--text-muted);
+  background: rgba(122, 110, 94, 0.06);
+  border-left-color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ---------- Modal & Settings Panel ---------- */
+
+.modal {
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.modal-title {
+  font-family: var(--font-interface-theme);
+  font-weight: 600;
+}
+
+.setting-item {
+  border-top: 1px solid var(--border-color);
+}
+
+.setting-item-name {
+  font-family: var(--font-interface-theme);
+  font-weight: 500;
+}
+
+.setting-item-description {
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+/* ---------- Horizontal Rule ---------- */
+
+.markdown-rendered hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 2em 0;
+}
+
+/* ---------- Tags (inline) ---------- */
+
+.markdown-rendered .tag,
+.cm-s-obsidian span.cm-hashtag {
+  font-size: 0.88em;
+  border-radius: 4px;
+  padding: 0.1em 0.5em;
+}
